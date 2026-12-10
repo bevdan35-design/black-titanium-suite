@@ -32,3 +32,5 @@
 @media (max-width: 760px) { .suitebar .sb-note { display: none; } }
 @media (max-width: 420px) { .suitebar .sb-brand span { display: none; } }
 @media print { .suitebar { display: none !important; } }
+
+@media (max-width: 1200px) { .suitebar .sb-note { display: none; } }
