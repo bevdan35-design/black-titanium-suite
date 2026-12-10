@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enforcement Mode · Evidence Review</title>
+<meta name="description" content="Local, evidence-first content rights review. Not legal advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('bt-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/suite.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="app">
+<a class="skip" href="#heading">Skip to workflow</a>
+<div class="suitebar"><a class="sb-brand" href="../index.html"><i>◆</i><span>Black Titanium</span></a><span class="sb-sep"></span><nav aria-label="Black Titanium suite"><a href="../index.html">Studio</a><a href="index.html" aria-current="page">Enforcement Mode</a><a href="../propertybrief/index.html">PropertyBrief</a><a href="https://bevdan35-design.github.io/index.html/" target="_blank" rel="noopener">Quire ↗</a><a href="https://bevdan35-design.github.io/brandsheet/" target="_blank" rel="noopener">BrandSheet ↗</a></nav><span class="sb-note"><b>V9.1</b>Everything stays in this browser · nothing is sent for you</span></div>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Enforcement Mode home">
+    <svg class="mark"  viewBox="0 0 64 64" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="9" r="3" fill="currentColor"></circle>
+  <path d="M32 12v36M18 56h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+  <path d="M22 56v-3M42 56v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+  <path d="M8 22h48" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+  <path d="M14 22v10M50 22v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+  <path d="M6 32c0 7 3.6 12 8 12s8-5 8-12H6z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity=".08"></path>
+  <path d="M42 32c0 7 3.6 12 8 12s8-5 8-12H42z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity=".08"></path>
+</svg>
+    <span class="brand-lockup"><strong>Enforcement Mode</strong><small>Evidence review</small></span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#ops">Overview</a>
+    <a href="#heading" aria-current="page">Workflow</a>
+    <a href="#evidence-panel">Evidence</a>
+    <a href="#export-panel">Export</a>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </nav>
+</header>
+<div class="wrap">
+<section class="ops" id="ops" aria-labelledby="ops-title">
+  <div class="ops-head">
+    <div>
+      <p class="eyebrow">Operations console</p>
+      <h1 id="ops-title" class="ops-title">Case overview</h1>
+    </div>
+    <dl class="ops-meta">
+      <div><dt>Record</dt><dd class="mono" id="ops-id">EM-—</dd></div>
+      <div><dt>Workflow</dt><dd id="ops-mode">—</dd></div>
+      <div><dt>Autosave</dt><dd class="mono"><span class="live-dot" aria-hidden="true"></span><span id="ops-saved">Local only</span></dd></div>
+    </dl>
+  </div>
+  <div class="kpis">
+    <article class="kpi kpi-hero">
+      <p class="kpi-label">Record completeness</p>
+      <p class="kpi-value"><span id="k-pct">0</span><span class="unit">%</span></p>
+      <div class="bar" aria-hidden="true"><i id="k-pct-bar"></i></div>
+      <p class="kpi-sub mono"><span id="k-fields">0</span> of 48 fields across both workflows</p>
+    </article>
+    <article class="kpi">
+      <p class="kpi-label">Active workflow</p>
+      <p class="kpi-value"><span id="k-active">0</span><span class="unit">/24</span></p>
+      <div class="bar" aria-hidden="true"><i id="k-active-bar"></i></div>
+      <p class="kpi-sub" id="k-stage">Stage 1 of 6</p>
+    </article>
+    <article class="kpi">
+      <p class="kpi-label">Evidence entries</p>
+      <p class="kpi-value" id="k-ev">0</p>
+      <div class="stack" aria-hidden="true"><i class="s-v" id="k-ev-v"></i><i class="s-e" id="k-ev-e"></i><i class="s-u" id="k-ev-u"></i></div>
+      <p class="kpi-sub mono ev-legend"><span class="li"><span class="lg lg-v"></span><span id="k-ev-vn">0</span> ver</span><span class="li"><span class="lg lg-e"></span><span id="k-ev-en">0</span> est</span><span class="li"><span class="lg lg-u"></span><span id="k-ev-un">0</span> unv</span></p>
+    </article>
+    <article class="kpi">
+      <p class="kpi-label">Review gates</p>
+      <div class="gate-row">
+        <p class="kpi-value"><span id="k-gates">0</span><span class="unit">/10</span></p>
+        <div class="gate-ticks" id="k-gate-ticks" aria-hidden="true"></div>
+      </div>
+      <p class="kpi-sub">Reviewer assertions, not validation</p>
+    </article>
+    <article class="kpi">
+      <p class="kpi-label">Audit events</p>
+      <p class="kpi-value" id="k-log">0</p>
+      <p class="kpi-sub mono" id="k-last">No activity yet</p>
+    </article>
+    <article class="kpi">
+      <p class="kpi-label">Export status</p>
+      <p class="kpi-value kpi-state" id="k-export">Locked</p>
+      <p class="kpi-sub" id="k-export-sub">Needs human review sign-off</p>
+    </article>
+  </div>
+  <div class="ops-grid">
+    <article class="ops-card">
+      <div class="card-head"><h2>Stage coverage</h2><p class="legend mono"><span class="hm-l h0"></span>0 <span class="hm-l h2"></span>2 <span class="hm-l h4"></span>4 fields</p></div>
+      <div class="heatmap" id="heatmap" role="group" aria-label="Fields recorded per stage. Select a cell to open that stage."></div>
+    </article>
+    <article class="ops-card">
+      <div class="card-head"><h2>Readiness checks</h2><p class="legend mono" id="ready-count">0/5</p></div>
+      <ul class="ready" id="ready"></ul>
+    </article>
+    <article class="ops-card">
+      <div class="card-head"><h2>Activity</h2><p class="legend mono">latest 6</p></div>
+      <ol class="feed mono" id="feed"></ol>
+    </article>
+  </div>
+  <p class="kbd-hint">Shortcuts: <kbd>[</kbd> previous stage · <kbd>]</kbd> next stage · <kbd>g</kbd> jump to gates · <kbd>e</kbd> jump to evidence (when not typing)</p>
+</section>
+
+    <details class="scope-fold"><summary><span class="scope-tag mono">SCOPE</span> Local evidence-first review prototype · Not legal advice <span class="scope-more">Read scope</span></summary><p class="scope"><strong>TITANIUM V9.1 · Local evidence-first review prototype · Not legal advice.</strong> <strong>Scope:</strong> Review new content or keep a record of your own work, document evidence, draft notices and templates for human review, list unanswered questions, and save a record. No automated legal determinations, ownership verification, automatic monitoring, or sending of notices. Searches for copies open only when you tap them.</p><p class="scope">This tool provides general information to help review and manage content rights. It does not provide legal advice or definitive legal conclusions. Results are based on available information, industry practices, and your input. For legal advice, consult a qualified attorney.</p></details>
+    
+    <div class="modebar">
+      <div class="seg" role="group" aria-label="Choose a workflow">
+        <button type="button" id="mode-review" aria-pressed="true">Review new content<small>Workflow A · Intake → Next Steps</small></button>
+        <button type="button" id="mode-protect" aria-pressed="false">Protect your work<small>Workflow B · Register → Maintain</small></button>
+      </div>
+      <p>Review content first. If you decide to keep it, switch to Protect your work to register and maintain it. Each workflow keeps its own answers; the review gates and evidence log are shared.</p>
+    </div>
+    <div id="restore" class="restore" role="status"></div>
+    <div class="app-grid">
+      <nav class="stage-nav" id="steps" aria-label="Review new content stages"><button type="button" data-stage="0" class="active" aria-current="step"><span class="dot" aria-hidden="true"></span>1. Intake <span class="pill" style="margin-left:auto;font-size:.72rem;padding:2px 7px">0/4</span></button><button type="button" data-stage="1" class=""><span class="dot" aria-hidden="true"></span>2. Analysis <span class="pill" style="margin-left:auto;font-size:.72rem;padding:2px 7px">0/4</span></button><button type="button" data-stage="2" class=""><span class="dot" aria-hidden="true"></span>3. Risk Check <span class="pill" style="margin-left:auto;font-size:.72rem;padding:2px 7px">0/4</span></button><button type="button" data-stage="3" class=""><span class="dot" aria-hidden="true"></span>4. Options <span class="pill" style="margin-left:auto;font-size:.72rem;padding:2px 7px">0/4</span></button><button type="button" data-stage="4" class=""><span class="dot" aria-hidden="true"></span>5. Document <span class="pill" style="margin-left:auto;font-size:.72rem;padding:2px 7px">0/4</span></button><button type="button" data-stage="5" class=""><span class="dot" aria-hidden="true"></span>6. Next Steps <span class="pill" style="margin-left:auto;font-size:.72rem;padding:2px 7px">0/4</span></button></nav>
+      <main>
+        <section class="app-panel">
+          <h2 id="heading" tabindex="-1">Review new content · Stage 1: Intake</h2>
+          <p id="help" class="help">Capture content details, purpose, and ownership claims. Claims are recorded as claims, not verified.</p>
+          <div id="fields"><label class="field">Content title or description<textarea data-field="review:0:0" id="field-review-0-0" placeholder="Enter evidence, facts, or explicitly marked uncertainty"></textarea></label><label class="field">Purpose or intended use<textarea data-field="review:0:1" id="field-review-0-1" placeholder="Enter evidence, facts, or explicitly marked uncertainty"></textarea></label><label class="field">Ownership claim (who says they own it)<textarea data-field="review:0:2" id="field-review-0-2" placeholder="Enter evidence, facts, or explicitly marked uncertainty"></textarea></label><label class="field">Where the content came from<textarea data-field="review:0:3" id="field-review-0-3" placeholder="Enter evidence, facts, or explicitly marked uncertainty"></textarea></label></div>
+          <div class="controls">
+            <button type="button" class="tool" id="prev" disabled="">Previous</button>
+            <button type="button" class="tool" id="next">Next stage</button>
+            <span class="pill" id="progress">1 / 6</span>
+          </div>
+        </section>
+        <section class="app-panel" id="lookup" aria-labelledby="look-heading">
+          <h2 id="look-heading">Look for copies</h2>
+          <p class="help">Paste a line from your work, or its title and creator, then tap a button. Each one opens a ready-made search in a new tab. You check the results yourself: this page does not scan the web on its own or watch for new copies, and a match is not proof of copying.</p>
+          <div class="controls" style="margin:0 0 14px">
+            <button type="button" class="tool" id="look-fill">Use my Register answers</button>
+          </div>
+          <label class="field">A line from your work (best for finding copies)
+            <textarea id="look-phrase" style="min-height:72px" placeholder="Pick an unusual sentence of 8 to 15 words, copied exactly"></textarea>
+          </label>
+          <label class="field">Title
+            <input type="text" id="look-title" placeholder="Title of the book, song, video, or image">
+          </label>
+          <label class="field">Author or creator
+            <input type="text" id="look-creator" placeholder="Your name or pen name">
+          </label>
+          <p class="status warning" id="look-status" role="status" aria-live="polite">Add a line or a title to turn on the searches.</p>
+          <div class="look-grid" id="look-links">
+            <a class="look-btn" data-engine="google" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Google<small>exact words</small></a>
+            <a class="look-btn" data-engine="bing" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Bing<small>exact words</small></a>
+            <a class="look-btn" data-engine="books" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Google Books<small>inside books</small></a>
+            <a class="look-btn" data-engine="amazon" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Amazon<small>other listings</small></a>
+            <a class="look-btn" data-engine="pdf" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Free PDF copies<small>Google, PDF files</small></a>
+            <a class="look-btn" data-engine="youtube" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">YouTube<small>videos and readings</small></a>
+          </div>
+          <h3 class="look-sub">Pictures and covers</h3>
+          <p class="help">Images can't be searched from this page because nothing is uploaded here. If your picture is online, paste its link to search it right away. Otherwise open Google Lens, tap <strong>Upload</strong>, and pick your cover or picture from your phone.</p>
+          <label class="field">Link to your picture (optional)
+            <input type="url" id="look-img" placeholder="https://">
+          </label>
+          <div class="look-grid">
+            <a class="look-btn" id="look-lens" target="_blank" rel="noopener noreferrer" href="https://lens.google.com/">Google Lens<small>upload or link</small></a>
+            <a class="look-btn" id="look-bingimg" target="_blank" rel="noopener noreferrer" href="https://www.bing.com/visualsearch">Bing Visual Search<small>upload or link</small></a>
+          </div>
+          <h3 class="look-sub">Found a copy? Save it</h3>
+          <label class="field">Link to the copy
+            <input type="url" id="look-found-url" placeholder="https://">
+          </label>
+          <label class="field">Website or platform
+            <input type="text" id="look-found-site" placeholder="Example: Amazon, a PDF site, YouTube">
+          </label>
+          <label class="field">What you saw
+            <textarea id="look-found-what" style="min-height:72px" placeholder="Example: my full book offered as a free PDF download"></textarea>
+          </label>
+          <p class="error" id="look-error" role="alert"></p>
+          <div class="controls">
+            <button type="button" class="tool" id="look-save">Save to my record</button>
+            <button type="button" class="tool" id="look-takedown">Start a takedown draft</button>
+          </div>
+        </section>
+        <section class="app-panel" id="gates-panel">
+          <h2>Ten review gates</h2>
+          <p class="help">Manual checkpoints only. Checking a box records a reviewer assertion, not an independent validation.</p>
+          <div id="gates"><label class="check"><input type="checkbox" data-gate="0"> 1. Truth: factual accuracy, source and claim verification</label><label class="check"><input type="checkbox" data-gate="1"> 2. Function: works as designed and as intended</label><label class="check"><input type="checkbox" data-gate="2"> 3. Resilience: stable and repeatable; withstands misuse, change, or error</label><label class="check"><input type="checkbox" data-gate="3"> 4. Experience: clear, engaging, useful, and age-appropriate</label><label class="check"><input type="checkbox" data-gate="4"> 5. Design: clear, usable, accessible, and on-brand</label><label class="check"><input type="checkbox" data-gate="5"> 6. Legal/Rights: copyright, trademark, and permission risk review</label><label class="check"><input type="checkbox" data-gate="6"> 7. Evidence: source documentation and validation</label><label class="check"><input type="checkbox" data-gate="7"> 8. Business Value: practical, useful, and scalable</label><label class="check"><input type="checkbox" data-gate="8"> 9. Future Value: long-term impact and scalability</label><label class="check"><input type="checkbox" data-gate="9"> 10. Asset Preservation: version control and asset register</label></div>
+        </section>
+        <section class="app-panel" id="evidence-panel">
+          <h2>Evidence and audit trail</h2>
+          <label class="field">Evidence reference / source URL / file name
+            <input id="evidence" type="text" placeholder="Record where the evidence can be found">
+          </label>
+          <label class="field">Result label (your assessment; nothing is verified automatically)
+            <select id="confidence">
+              <option value="Unverified">Unverified</option>
+              <option value="Estimate">Estimate</option>
+              <option value="Verified">Verified</option>
+            </select>
+          </label>
+          <label class="field">What does this evidence actually support?
+            <textarea id="support"></textarea>
+          </label>
+          <p class="error" id="evidence-error" role="alert"></p>
+          <button type="button" class="tool" id="add">Add evidence entry</button>
+          <div id="entries" class="entries"><p class="empty">No evidence entries yet. Add a reference and a short explanation of what it supports.</p></div>
+        </section>
+        <section class="app-panel" id="templates" aria-labelledby="tpl-heading">
+          <h2 id="tpl-heading">Notice templates</h2>
+          <p class="help">Fill in a few details and get a starting draft of a copyright notice, a rights statement, or a takedown request. Drafts only: nothing is sent, filed, or checked for you. Read every line, and have a qualified attorney look at anything you are unsure about.</p>
+          <label class="field">Which draft do you need?
+            <select id="tpl-kind">
+              <option value="notice">Copyright notice (one line for your work)</option>
+              <option value="statement">Rights statement (for a book, site, or video description)</option>
+              <option value="takedown">Takedown request (when someone copied your work)</option>
+            </select>
+          </label>
+          <div class="controls" style="margin:0 0 14px">
+            <button type="button" class="tool" id="tpl-fill">Use my Register answers</button>
+          </div>
+          <label class="field">Rights holder name
+            <input type="text" id="tpl-owner" autocomplete="name" placeholder="Your name or your company's name">
+          </label>
+          <label class="field">Work title
+            <input type="text" id="tpl-title" placeholder="Title of the book, song, video, or image">
+          </label>
+          <label class="field">Year first published
+            <input type="text" id="tpl-year" inputmode="numeric" maxlength="4" placeholder="Example: 2026">
+          </label>
+          <label class="field" data-tpl-for="statement takedown" hidden="">Contact for permission requests
+            <input type="text" id="tpl-contact" autocomplete="email" placeholder="Email or mailing address">
+          </label>
+          <label class="field" data-tpl-for="takedown" hidden="">Website or platform where the copy is
+            <input type="text" id="tpl-platform" placeholder="Example: YouTube, a website name">
+          </label>
+          <label class="field" data-tpl-for="takedown" hidden="">Link to the copy
+            <input type="url" id="tpl-copy" placeholder="https://">
+          </label>
+          <label class="field" data-tpl-for="takedown" hidden="">Link to your original
+            <input type="url" id="tpl-original" placeholder="https://">
+          </label>
+          <label class="field" data-tpl-for="takedown" hidden="">What was copied?
+            <textarea id="tpl-what" placeholder="Example: my full trailer was re-uploaded with my logo cut off"></textarea>
+          </label>
+          <div class="controls">
+            <button type="button" class="tool" id="tpl-make">Make draft</button>
+          </div>
+          <label class="field" style="margin-top:14px">Your draft (you can edit it here)
+            <textarea id="tpl-out" style="min-height:220px" placeholder="Press Make draft to see it here"></textarea>
+          </label>
+          <p class="status warning" id="tpl-status" role="status" aria-live="polite">Words in [brackets] still need your details.</p>
+          <div class="controls">
+            <button type="button" class="tool" id="tpl-copybtn" disabled="">Copy draft</button>
+            <button type="button" class="tool" id="tpl-save" disabled="">Put in my record</button>
+          </div>
+        </section>
+        <section class="app-panel" id="export-panel">
+          <h2>Human review &amp; export</h2>
+          <label class="check"><input type="checkbox" id="reviewed"> I have reviewed this record and understand it is not a legal determination.</label>
+          <div class="controls">
+            <button type="button" class="tool" id="export" disabled="">Export JSON record</button>
+            <button type="button" class="tool" id="copy" disabled="">Copy JSON</button>
+            <button type="button" class="tool" id="print">Print / save PDF</button>
+            <button type="button" class="tool" id="reset">Clear local session</button>
+          </div>
+          <p class="status warning" id="notice">Export is locked until human review is acknowledged.</p>
+          <pre id="summary" class="summary">Workflow: Review new content
+Recorded fields (this workflow): 0/24
+Evidence entries: 0
+Reviewer-checked gates: 0/10
+General information only. No legal advice, definitive legal conclusion, or automated rights clearance has been provided.</pre>
+          <details class="record-fold" id="record-fold">
+            <summary>Full record preview</summary>
+            <div id="record-preview" class="record-preview"><h2>Workflow: Review new content</h2><h3>Stage 1: Intake</h3><dl><dt>Content title or description</dt><dd><span class="empty">Not recorded</span></dd><dt>Purpose or intended use</dt><dd><span class="empty">Not recorded</span></dd><dt>Ownership claim (who says they own it)</dt><dd><span class="empty">Not recorded</span></dd><dt>Where the content came from</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 2: Analysis</h3><dl><dt>Content type (text, image, audio, video, other)</dt><dd><span class="empty">Not recorded</span></dd><dt>Source and how it was obtained</dt><dd><span class="empty">Not recorded</span></dd><dt>How it would be used or published</dt><dd><span class="empty">Not recorded</span></dd><dt>Known permissions or licenses</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 3: Risk Check</h3><dl><dt>Possible copyright questions</dt><dd><span class="empty">Not recorded</span></dd><dt>Possible trademark questions</dt><dd><span class="empty">Not recorded</span></dd><dt>Permissions still missing</dt><dd><span class="empty">Not recorded</span></dd><dt>Questions for a qualified attorney</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 4: Options</h3><dl><dt>Permission or license route</dt><dd><span class="empty">Not recorded</span></dd><dt>Alternative content route</dt><dd><span class="empty">Not recorded</span></dd><dt>Further research needed</dt><dd><span class="empty">Not recorded</span></dd><dt>Decision owner</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 5: Document</h3><dl><dt>Evidence summary</dt><dd><span class="empty">Not recorded</span></dd><dt>Sources consulted</dt><dd><span class="empty">Not recorded</span></dd><dt>Decisions made and by whom</dt><dd><span class="empty">Not recorded</span></dd><dt>Open uncertainties</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 6: Next Steps</h3><dl><dt>Next action</dt><dd><span class="empty">Not recorded</span></dd><dt>Responsible person</dt><dd><span class="empty">Not recorded</span></dd><dt>Reminder or due date (noted manually)</dt><dd><span class="empty">Not recorded</span></dd><dt>Release decision (human only)</dt><dd><span class="empty">Not recorded</span></dd></dl><h2>Workflow: Protect your work</h2><h3>Stage 1: Register</h3><dl><dt>Work title</dt><dd><span class="empty">Not recorded</span></dd><dt>Date (created or first logged)</dt><dd><span class="empty">Not recorded</span></dd><dt>Version</dt><dd><span class="empty">Not recorded</span></dd><dt>Claimed creator or rights holder</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 2: Document</h3><dl><dt>Drafts and files (names and locations)</dt><dd><span class="empty">Not recorded</span></dd><dt>Metadata captured (dates, software, file details)</dt><dd><span class="empty">Not recorded</span></dd><dt>Collaborators or third-party material</dt><dd><span class="empty">Not recorded</span></dd><dt>Known permissions or licenses</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 3: Protect</h3><dl><dt>Draft copyright notice</dt><dd><span class="empty">Not recorded</span></dd><dt>Draft rights statement</dt><dd><span class="empty">Not recorded</span></dd><dt>Where the notice will appear</dt><dd><span class="empty">Not recorded</span></dd><dt>Questions for qualified counsel</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 4: Monitor</h3><dl><dt>Where the work is used or published</dt><dd><span class="empty">Not recorded</span></dd><dt>Potential misuse observed (describe with source)</dt><dd><span class="empty">Not recorded</span></dd><dt>Date found and evidence reference</dt><dd><span class="empty">Not recorded</span></dd><dt>Follow-up needed</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 5: Enforce</h3><dl><dt>Notice or takedown draft (from template)</dt><dd><span class="empty">Not recorded</span></dd><dt>Recipient or platform</dt><dd><span class="empty">Not recorded</span></dd><dt>Evidence to attach</dt><dd><span class="empty">Not recorded</span></dd><dt>Release decision (human only)</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Stage 6: Maintain</h3><dl><dt>Version archived</dt><dd><span class="empty">Not recorded</span></dd><dt>Archive location</dt><dd><span class="empty">Not recorded</span></dd><dt>Next review or update date</dt><dd><span class="empty">Not recorded</span></dd><dt>Responsible person</dt><dd><span class="empty">Not recorded</span></dd></dl><h3>Ten review gates</h3><ul><li>Truth: factual accuracy, source and claim verification — Not checked</li><li>Function: works as designed and as intended — Not checked</li><li>Resilience: stable and repeatable; withstands misuse, change, or error — Not checked</li><li>Experience: clear, engaging, useful, and age-appropriate — Not checked</li><li>Design: clear, usable, accessible, and on-brand — Not checked</li><li>Legal/Rights: copyright, trademark, and permission risk review — Not checked</li><li>Evidence: source documentation and validation — Not checked</li><li>Business Value: practical, useful, and scalable — Not checked</li><li>Future Value: long-term impact and scalability — Not checked</li><li>Asset Preservation: version control and asset register — Not checked</li></ul><h3>Evidence entries</h3><p class="empty">No evidence entries yet.</p></div>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+  
+<footer class="site-footer"><span>Enforcement Mode · Prototype · TITANIUM V9.1</span><span>General information only. Not legal advice. No live billing or hosted account system.</span></footer>
+<div class="dialog-backdrop" id="em-dialog" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="em-dialog-title" aria-describedby="em-dialog-msg">
+    <h2 id="em-dialog-title">Clear local session?</h2>
+    <p id="em-dialog-msg"></p>
+    <div class="controls"><button type="button" class="tool" id="em-dialog-cancel">Keep my data</button><button type="button" class="tool danger" id="em-dialog-ok">Clear session</button></div>
+  </div>
+</div>
+<script src="ops.js"></script>
+<script src="app.js"></script>
+<script src="templates.js"></script>
+<script src="lookup.js"></script>
+</body>
+</html>

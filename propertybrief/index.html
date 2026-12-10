@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PropertyBrief AI Elite | Operations Command Center</title>
+<meta name="description" content="PropertyBrief AI: human-reviewed real estate operations, transaction oversight, lead follow-up, property management, and coverage workflows.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('bt-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/suite.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="suitebar"><a class="sb-brand" href="../index.html"><i>◆</i><span>Black Titanium</span></a><span class="sb-sep"></span><nav aria-label="Black Titanium suite"><a href="../index.html">Studio</a><a href="../enforcement/index.html">Enforcement Mode</a><a href="index.html" aria-current="page">PropertyBrief</a><a href="https://bevdan35-design.github.io/index.html/" target="_blank" rel="noopener">Quire ↗</a><a href="https://bevdan35-design.github.io/brandsheet/" target="_blank" rel="noopener">BrandSheet ↗</a></nav><span class="sb-note"><b>v0.3</b>Tester preview · fictional records only</span></div>
+
+<a class="skip" href="#today">Skip to main content</a>
+<div id="storageNotice" role="alert"></div>
+<header><div class="wrap"><div class="brand"><div class="logo">PB</div><div><h1>PropertyBrief AI Elite</h1><p>Real-estate operations command center • 50 workflows preserved • v0.3</p></div><div class="brand-actions"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme"><svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div>
+<nav class="nav" aria-label="Main navigation">
+<button class="secondary" data-go="mirage">Mirage test</button>
+<button class="secondary" data-go="today" aria-current="page">Today</button>
+<button class="secondary" data-go="leads">Leads</button>
+<button class="secondary" data-go="tasks">Workflows</button>
+<button class="secondary" data-go="transactions">Transactions</button>
+<button class="secondary" data-go="maintenance">Property Mgmt</button>
+<button class="secondary" data-go="oversight">Broker/Team</button>
+<button class="secondary" data-go="coverage">Coverage</button>
+<button class="secondary" data-go="brief">Brief</button>
+<button class="secondary" data-go="pilot">Pilot</button>
+</nav></div></header>
+
+<main><section class="opsbar" aria-label="Live operations summary">
+<div class="o"><p class="o-l">Open workflows</p><p class="o-v"><span id="oxTasks">0</span><small id="oxTasksT">/0</small></p><div class="o-bar"><i id="oxTasksBar"></i></div><p class="o-s" id="oxTasksS">0% verified complete</p></div>
+<div class="o" id="oxLateCard"><p class="o-l">Overdue</p><p class="o-v" id="oxLate">0</p><p class="o-s" id="oxLateS">nothing past due</p></div>
+<div class="o" id="oxHumanCard"><p class="o-l">Needs a human</p><p class="o-v" id="oxHuman">0</p><p class="o-s" id="oxHumanS">approvals + evidence</p></div>
+<div class="o"><p class="o-l">Lead pipeline</p><p class="o-v" id="oxLeads">0</p><p class="o-s" id="oxLeadsS">0 new · 0 total</p></div>
+<div class="o"><p class="o-l">Open transactions</p><p class="o-v" id="oxTxn">0</p><p class="o-s" id="oxTxnS">0 at risk</p></div>
+<div class="o"><p class="o-l">PM work orders</p><p class="o-v" id="oxPM">0</p><p class="o-s" id="oxPMS">0 urgent</p></div>
+</section>
+<section class="module" id="mirage">
+<div class="hero">
+<div class="card"><div class="kicker">Black Titanium Studios · 10-minute test</div>
+<h2>Mirage team, take it for a spin.</h2>
+<p>Use made-up details. Try the tasks the way you normally work. You can come back to this tab any time.</p>
+<h3>1. Pick your first move</h3><p>Open Today and tap “Load synthetic full demo” to replace the records in this browser with sample cases. What would you handle first?</p><button data-open="today">Open Today</button>
+<h3>2. Work a task</h3><p>Pick a task you recognize. Can you tell who owns it and what needs to happen next?</p><button data-open="tasks">Open Workflows</button>
+<h3>3. Hand it off</h3><p>Generate a brief. If the last person went home, what would you still need to call them about?</p><button data-open="brief">Open Brief</button></div>
+<div class="card"><h2>Give Dee the real take.</h2>
+<label for="mirageNotes">What would you use? Where did you get stuck? What would you change first?</label>
+<textarea id="mirageNotes" rows="8" placeholder="One or two lines is plenty."></textarea>
+<p>Copy your notes and paste them into your reply to Dee.</p><button id="copyNotes">Copy my feedback</button><p id="copyStatus" role="status"></p></div></div>
+</section>
+<section id="today" class="module active">
+<div class="hero">
+<div class="card"><div class="kicker">30-second operating view</div><h2>What requires attention now?</h2>
+<p>PropertyBrief prioritizes work by deadline, dependency, evidence, approval, and ownership—not by protected characteristics or opaque lead scoring.</p>
+<div class="notice"><strong>Human-control boundary:</strong> AI may draft, summarize, remind, organize, prioritize by workflow urgency, and flag missing information. It must not interpret contracts as legal advice, guarantee pricing/value, approve disclosures, discriminate, or autonomously send client-facing communication.</div>
+<p>Tester preview · Use fictional records. Changes stay in this browser.</p><button id="loadEliteDemo">Load synthetic full demo</button></div>
+<div class="card"><div class="kicker">Today</div><h2>Command center</h2>
+<div class="command">
+<div class="tile"><b id="dNewLeads">0</b><span>new leads</span></div>
+<div class="tile"><b id="dLeadLate">0</b><span>lead responses late</span></div>
+<div class="tile"><b id="dFollow">0</b><span>follow-ups due</span></div>
+<div class="tile"><b id="dAppts">0</b><span>appointments/showings</span></div>
+<div class="tile"><b id="dListing">0</b><span>listing deadlines</span></div>
+<div class="tile"><b id="dTxn">0</b><span>transaction deadlines</span></div>
+<div class="tile"><b id="dVendor">0</b><span>vendor/PM issues</span></div>
+<div class="tile"><b id="dApprovals">0</b><span>approvals required</span></div>
+<div class="tile"><b id="dBlocked">0</b><span>blocked</span></div>
+<div class="tile"><b id="dEvidence">0</b><span>awaiting evidence</span></div>
+</div><div id="todayAlert" class="goodnotice">No urgent items.</div></div>
+</div>
+<div class="triple" style="margin-top:14px">
+<div class="card"><div class="kicker">Next action</div><h3>Urgency, not "AI vibes"</h3><p>Priority uses deadlines, dependencies, status, and approval needs. No demographic/protected-class attributes belong in lead prioritization.</p></div>
+<div class="card"><div class="kicker">Evidence</div><h3>Done ≠ verified</h3><p>Workflow states distinguish completed work, evidence pending, human approval pending, verified complete, and reopened.</p></div>
+<div class="card"><div class="kicker">Coverage</div><h3>Ownership must be accepted</h3><p>Absence handoffs are not complete until the incoming owner explicitly accepts responsibility.</p></div>
+</div>
+</section>
+
+<section id="leads" class="module">
+<div class="kicker">Lead follow-up</div><h2>Lead Command</h2>
+<p>No discriminatory lead score. Prioritize by response SLA, requested timing, explicit client intent, and workflow status only.</p>
+<div class="grid">
+<div class="panel"><h3>Add lead</h3>
+<div class="inline"><div><label>Lead reference / initials</label><input id="lRef" placeholder="Use a privacy-safe reference"></div><div><label>Source</label><select id="lSource"><option>Referral</option><option>Website</option><option>Open house</option><option>Social</option><option>Portal</option><option>Past client</option><option>Other</option></select></div></div>
+<div class="inline"><div><label>Date/time received</label><input id="lReceived" type="datetime-local"></div><div><label>Response due</label><input id="lResponseDue" type="datetime-local"></div></div>
+<div class="inline"><div><label>Assigned agent</label><input id="lAgent" value="Agent"></div><div><label>Status</label><select id="lStatus"><option>New</option><option>Active</option><option>Consultation scheduled</option><option>Paused</option><option>Lost</option><option>Closed</option></select></div></div>
+<div class="inline"><div><label>Contact attempts</label><input id="lAttempts" type="number" min="0" value="0"></div><div><label>Next follow-up</label><input id="lFollow" type="datetime-local"></div></div>
+<label>Consultation status</label><select id="lConsult"><option>Not scheduled</option><option>Scheduled</option><option>Completed</option></select>
+<label>Client preference / need (non-protected criteria only)</label><textarea id="lPreference" placeholder="Timing, property type, location requested by client, budget range, communication preference. Do not enter protected-class preferences."></textarea>
+<label>Reason paused/lost (if applicable)</label><input id="lInactive" placeholder="Example: timing changed; chose another agent; unreachable">
+<button id="addLead">Add lead</button><div id="leadMsg" class="goodnotice">Ready.</div></div>
+<div class="panel"><h3>Lead queue</h3><div id="leadList">No leads.</div></div>
+</div>
+</section>
+
+<section id="tasks" class="module">
+<div class="kicker">50 workflows preserved</div><h2>Workflow Library + Execution Board</h2>
+<div class="cats" id="cats"><button class="secondary">All</button><button class="secondary">Lead &amp; CRM</button><button class="secondary">Buyer</button><button class="secondary">Listing</button><button class="secondary">Marketing</button><button class="secondary">Showings</button><button class="secondary">Transaction</button><button class="secondary">Seller</button><button class="secondary">Property Management</button><button class="secondary">Rental Turnover</button><button class="secondary">Coverage &amp; QA</button></div><div class="templates" id="templates"><div class="template"><span class="badge ">1</span><span class="badge ">Lead &amp; CRM</span><h4>Respond to new lead</h4><div class="small">Default owner: Agent • High • Target: 15 minutes</div><div class="small">Evidence: Response logged</div><button style="margin-top:8px" onclick="addTemplate(0)">Add to execution board</button></div><div class="template"><span class="badge ">2</span><span class="badge ">Lead &amp; CRM</span><h4>Qualify lead needs and timeline</h4><div class="small">Default owner: Agent • High • Target: Same day</div><div class="small">Evidence: Qualification note</div><button style="margin-top:8px" onclick="addTemplate(1)">Add to execution board</button></div><div class="template"><span class="badge ">3</span><span class="badge ">Lead &amp; CRM</span><h4>Schedule first consultation</h4><div class="small">Default owner: Agent • Normal • Target: 24 hours</div><div class="small">Evidence: Calendar confirmation</div><button style="margin-top:8px" onclick="addTemplate(2)">Add to execution board</button></div><div class="template"><span class="badge ">4</span><span class="badge ">Lead &amp; CRM</span><h4>Create follow-up sequence</h4><div class="small">Default owner: Agent • Normal • Target: 24 hours</div><div class="small">Evidence: Sequence reviewed</div><button style="margin-top:8px" onclick="addTemplate(3)">Add to execution board</button></div><div class="template"><span class="badge ">5</span><span class="badge ">Lead &amp; CRM</span><h4>Re-engage dormant lead</h4><div class="small">Default owner: Agent • Normal • Target: 7 days</div><div class="small">Evidence: Contact attempt logged</div><button style="margin-top:8px" onclick="addTemplate(4)">Add to execution board</button></div><div class="template"><span class="badge ">6</span><span class="badge ">Buyer</span><h4>Confirm buyer consultation completed</h4><div class="small">Default owner: Agent • High • Target: Before showings</div><div class="small">Evidence: Consultation record</div><button style="margin-top:8px" onclick="addTemplate(5)">Add to execution board</button></div><div class="template"><span class="badge ">7</span><span class="badge ">Buyer</span><h4>Collect buyer property criteria</h4><div class="small">Default owner: Agent • Normal • Target: Before search setup</div><div class="small">Evidence: Criteria summary</div><button style="margin-top:8px" onclick="addTemplate(6)">Add to execution board</button></div><div class="template"><span class="badge ">8</span><span class="badge ">Buyer</span><h4>Set property search / alerts</h4><div class="small">Default owner: Agent • Normal • Target: Same day</div><div class="small">Evidence: Search confirmation</div><button style="margin-top:8px" onclick="addTemplate(7)">Add to execution board</button></div><div class="template"><span class="badge ">9</span><span class="badge ">Buyer</span><h4>Prepare showing itinerary</h4><div class="small">Default owner: Agent • High • Target: Before showing day</div><div class="small">Evidence: Itinerary reviewed</div><button style="margin-top:8px" onclick="addTemplate(8)">Add to execution board</button></div><div class="template"><span class="badge ">10</span><span class="badge ">Buyer</span><h4>Send post-showing follow-up</h4><div class="small">Default owner: Agent • High • Target: Same day</div><div class="small">Evidence: Client communication approved</div><button style="margin-top:8px" onclick="addTemplate(9)">Add to execution board</button></div><div class="template"><span class="badge ">11</span><span class="badge ">Listing</span><h4>Schedule listing consultation</h4><div class="small">Default owner: Agent • High • Target: 24 hours</div><div class="small">Evidence: Calendar confirmation</div><button style="margin-top:8px" onclick="addTemplate(10)">Add to execution board</button></div><div class="template"><span class="badge ">12</span><span class="badge ">Listing</span><h4>Collect property facts from seller</h4><div class="small">Default owner: Agent • High • Target: Before marketing</div><div class="small">Evidence: Seller-approved facts</div><button style="margin-top:8px" onclick="addTemplate(11)">Add to execution board</button></div><div class="template"><span class="badge ">13</span><span class="badge ">Listing</span><h4>Order photography / media</h4><div class="small">Default owner: Agent or Coordinator • Normal • Target: Before launch</div><div class="small">Evidence: Vendor confirmation</div><button style="margin-top:8px" onclick="addTemplate(12)">Add to execution board</button></div><div class="template"><span class="badge ">14</span><span class="badge ">Listing</span><h4>Prepare listing launch checklist</h4><div class="small">Default owner: Coordinator • High • Target: Before launch</div><div class="small">Evidence: Checklist complete</div><button style="margin-top:8px" onclick="addTemplate(13)">Add to execution board</button></div><div class="template"><span class="badge ">15</span><span class="badge ">Listing</span><h4>Verify listing content before publication</h4><div class="small">Default owner: Agent/Broker • High • Target: Before publication</div><div class="small">Evidence: Human approval</div><button style="margin-top:8px" onclick="addTemplate(14)">Add to execution board</button></div><div class="template"><span class="badge ">16</span><span class="badge ">Marketing</span><h4>Draft listing description</h4><div class="small">Default owner: Agent • Normal • Target: Before launch</div><div class="small">Evidence: Human-reviewed copy</div><button style="margin-top:8px" onclick="addTemplate(15)">Add to execution board</button></div><div class="template"><span class="badge ">17</span><span class="badge ">Marketing</span><h4>Draft social media launch post</h4><div class="small">Default owner: Agent • Normal • Target: Launch day</div><div class="small">Evidence: Human-reviewed copy</div><button style="margin-top:8px" onclick="addTemplate(16)">Add to execution board</button></div><div class="template"><span class="badge ">18</span><span class="badge ">Marketing</span><h4>Create open-house promotion plan</h4><div class="small">Default owner: Agent • Normal • Target: 3 days before</div><div class="small">Evidence: Plan reviewed</div><button style="margin-top:8px" onclick="addTemplate(17)">Add to execution board</button></div><div class="template"><span class="badge ">19</span><span class="badge ">Marketing</span><h4>Prepare seller marketing update</h4><div class="small">Default owner: Agent • Normal • Target: Weekly</div><div class="small">Evidence: Update approved</div><button style="margin-top:8px" onclick="addTemplate(18)">Add to execution board</button></div><div class="template"><span class="badge ">20</span><span class="badge ">Marketing</span><h4>Review marketing assets for accuracy</h4><div class="small">Default owner: Agent • High • Target: Before publication</div><div class="small">Evidence: Accuracy signoff</div><button style="margin-top:8px" onclick="addTemplate(19)">Add to execution board</button></div><div class="template"><span class="badge ">21</span><span class="badge ">Showings</span><h4>Confirm showing appointment</h4><div class="small">Default owner: Agent/Assistant • High • Target: Before showing</div><div class="small">Evidence: Confirmation logged</div><button style="margin-top:8px" onclick="addTemplate(20)">Add to execution board</button></div><div class="template"><span class="badge ">22</span><span class="badge ">Showings</span><h4>Prepare property access instructions</h4><div class="small">Default owner: Agent/Assistant • High • Target: Before showing</div><div class="small">Evidence: Access verified</div><button style="margin-top:8px" onclick="addTemplate(21)">Add to execution board</button></div><div class="template"><span class="badge ">23</span><span class="badge ">Showings</span><h4>Complete pre-open-house setup check</h4><div class="small">Default owner: Agent/Assistant • High • Target: Before open</div><div class="small">Evidence: Checklist complete</div><button style="margin-top:8px" onclick="addTemplate(22)">Add to execution board</button></div><div class="template"><span class="badge ">24</span><span class="badge ">Showings</span><h4>Capture visitor follow-up requests</h4><div class="small">Default owner: Agent • Normal • Target: Same day</div><div class="small">Evidence: Follow-up list</div><button style="margin-top:8px" onclick="addTemplate(23)">Add to execution board</button></div><div class="template"><span class="badge ">25</span><span class="badge ">Showings</span><h4>Complete post-showing property reset</h4><div class="small">Default owner: Agent/Assistant • Normal • Target: After showing</div><div class="small">Evidence: Reset verified</div><button style="margin-top:8px" onclick="addTemplate(24)">Add to execution board</button></div><div class="template"><span class="badge ">26</span><span class="badge ">Transaction</span><h4>Create contract milestone checklist</h4><div class="small">Default owner: Transaction Coordinator • High • Target: After acceptance</div><div class="small">Evidence: Checklist reviewed</div><button style="margin-top:8px" onclick="addTemplate(25)">Add to execution board</button></div><div class="template"><span class="badge ">27</span><span class="badge ">Transaction</span><h4>Track inspection milestone</h4><div class="small">Default owner: Transaction Coordinator • High • Target: Per contract</div><div class="small">Evidence: Status verified</div><button style="margin-top:8px" onclick="addTemplate(26)">Add to execution board</button></div><div class="template"><span class="badge ">28</span><span class="badge ">Transaction</span><h4>Track appraisal milestone</h4><div class="small">Default owner: Transaction Coordinator • High • Target: Per contract</div><div class="small">Evidence: Status verified</div><button style="margin-top:8px" onclick="addTemplate(27)">Add to execution board</button></div><div class="template"><span class="badge ">29</span><span class="badge ">Transaction</span><h4>Track financing / lender follow-up</h4><div class="small">Default owner: Agent/Coordinator • High • Target: Per timeline</div><div class="small">Evidence: Update logged</div><button style="margin-top:8px" onclick="addTemplate(28)">Add to execution board</button></div><div class="template"><span class="badge ">30</span><span class="badge ">Transaction</span><h4>Prepare closing readiness checklist</h4><div class="small">Default owner: Transaction Coordinator • High • Target: Before closing</div><div class="small">Evidence: Human verification</div><button style="margin-top:8px" onclick="addTemplate(29)">Add to execution board</button></div><div class="template"><span class="badge ">31</span><span class="badge ">Seller</span><h4>Send weekly seller status update</h4><div class="small">Default owner: Agent • Normal • Target: Weekly</div><div class="small">Evidence: Client update approved</div><button style="margin-top:8px" onclick="addTemplate(30)">Add to execution board</button></div><div class="template"><span class="badge ">32</span><span class="badge ">Seller</span><h4>Review showing feedback themes</h4><div class="small">Default owner: Agent • Normal • Target: Weekly</div><div class="small">Evidence: Summary reviewed</div><button style="margin-top:8px" onclick="addTemplate(31)">Add to execution board</button></div><div class="template"><span class="badge ">33</span><span class="badge ">Seller</span><h4>Track agreed property preparation items</h4><div class="small">Default owner: Agent/Seller • Normal • Target: Before launch</div><div class="small">Evidence: Evidence/status</div><button style="margin-top:8px" onclick="addTemplate(32)">Add to execution board</button></div><div class="template"><span class="badge ">34</span><span class="badge ">Seller</span><h4>Schedule price-strategy review meeting</h4><div class="small">Default owner: Agent • Normal • Target: As needed</div><div class="small">Evidence: Meeting scheduled</div><button style="margin-top:8px" onclick="addTemplate(33)">Add to execution board</button></div><div class="template"><span class="badge ">35</span><span class="badge ">Seller</span><h4>Confirm closing / move-out logistics</h4><div class="small">Default owner: Agent/Coordinator • High • Target: Before closing</div><div class="small">Evidence: Logistics confirmed</div><button style="margin-top:8px" onclick="addTemplate(34)">Add to execution board</button></div><div class="template"><span class="badge ">36</span><span class="badge ">Property Management</span><h4>Log maintenance request</h4><div class="small">Default owner: Property Manager • High • Target: Same day</div><div class="small">Evidence: Request ID</div><button style="margin-top:8px" onclick="addTemplate(35)">Add to execution board</button></div><div class="template"><span class="badge ">37</span><span class="badge ">Property Management</span><h4>Assign approved vendor</h4><div class="small">Default owner: Property Manager • High • Target: Same day</div><div class="small">Evidence: Vendor assignment</div><button style="margin-top:8px" onclick="addTemplate(36)">Add to execution board</button></div><div class="template"><span class="badge ">38</span><span class="badge ">Property Management</span><h4>Collect vendor completion evidence</h4><div class="small">Default owner: Property Manager • Normal • Target: After work</div><div class="small">Evidence: Photo/invoice/reference</div><button style="margin-top:8px" onclick="addTemplate(37)">Add to execution board</button></div><div class="template"><span class="badge ">39</span><span class="badge ">Property Management</span><h4>Verify repair complete</h4><div class="small">Default owner: Property Manager/Owner • High • Target: After evidence</div><div class="small">Evidence: Human verification</div><button style="margin-top:8px" onclick="addTemplate(38)">Add to execution board</button></div><div class="template"><span class="badge ">40</span><span class="badge ">Property Management</span><h4>Prepare owner maintenance update</h4><div class="small">Default owner: Property Manager • Normal • Target: After completion</div><div class="small">Evidence: Owner update approved</div><button style="margin-top:8px" onclick="addTemplate(39)">Add to execution board</button></div><div class="template"><span class="badge ">41</span><span class="badge ">Rental Turnover</span><h4>Schedule move-out inspection</h4><div class="small">Default owner: Property Manager • High • Target: Before move-out</div><div class="small">Evidence: Inspection scheduled</div><button style="margin-top:8px" onclick="addTemplate(40)">Add to execution board</button></div><div class="template"><span class="badge ">42</span><span class="badge ">Rental Turnover</span><h4>Create turnover repair list</h4><div class="small">Default owner: Property Manager • High • Target: After inspection</div><div class="small">Evidence: Repair list reviewed</div><button style="margin-top:8px" onclick="addTemplate(41)">Add to execution board</button></div><div class="template"><span class="badge ">43</span><span class="badge ">Rental Turnover</span><h4>Assign cleaning / repair vendors</h4><div class="small">Default owner: Property Manager • Normal • Target: After inspection</div><div class="small">Evidence: Assignments confirmed</div><button style="margin-top:8px" onclick="addTemplate(42)">Add to execution board</button></div><div class="template"><span class="badge ">44</span><span class="badge ">Rental Turnover</span><h4>Verify turnover readiness</h4><div class="small">Default owner: Property Manager • High • Target: Before marketing</div><div class="small">Evidence: Readiness verified</div><button style="margin-top:8px" onclick="addTemplate(43)">Add to execution board</button></div><div class="template"><span class="badge ">45</span><span class="badge ">Rental Turnover</span><h4>Prepare owner turnover summary</h4><div class="small">Default owner: Property Manager • Normal • Target: After turnover</div><div class="small">Evidence: Summary approved</div><button style="margin-top:8px" onclick="addTemplate(44)">Add to execution board</button></div><div class="template"><span class="badge ">46</span><span class="badge ">Coverage &amp; QA</span><h4>Reassign active leads during absence</h4><div class="small">Default owner: Team Lead/Broker • High • Target: Before absence</div><div class="small">Evidence: Coverage accepted</div><button style="margin-top:8px" onclick="addTemplate(45)">Add to execution board</button></div><div class="template"><span class="badge ">47</span><span class="badge ">Coverage &amp; QA</span><h4>Reassign showings / appointments</h4><div class="small">Default owner: Team Lead/Broker • High • Target: Before absence</div><div class="small">Evidence: Coverage accepted</div><button style="margin-top:8px" onclick="addTemplate(46)">Add to execution board</button></div><div class="template"><span class="badge ">48</span><span class="badge ">Coverage &amp; QA</span><h4>Reassign transaction deadlines</h4><div class="small">Default owner: Team Lead/Broker • High • Target: Before absence</div><div class="small">Evidence: Coverage accepted</div><button style="margin-top:8px" onclick="addTemplate(47)">Add to execution board</button></div><div class="template"><span class="badge ">49</span><span class="badge ">Coverage &amp; QA</span><h4>Review overdue tasks and blockers</h4><div class="small">Default owner: Team Lead/Broker • High • Target: Daily</div><div class="small">Evidence: Review logged</div><button style="margin-top:8px" onclick="addTemplate(48)">Add to execution board</button></div><div class="template"><span class="badge ">50</span><span class="badge ">Coverage &amp; QA</span><h4>Generate end-of-day PropertyBrief</h4><div class="small">Default owner: Agent/Team Lead • Normal • Target: End of day</div><div class="small">Evidence: Human-reviewed brief</div><button style="margin-top:8px" onclick="addTemplate(49)">Add to execution board</button></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<div class="grid">
+<div class="panel"><h3>Create / customize workflow</h3>
+<label>Task</label><input id="tTitle">
+<div class="inline"><div><label>Category</label><input id="tCategory" value="Custom"></div><div><label>Responsible person</label><input id="tOwner" value="Agent"></div></div>
+<div class="inline"><div><label>Milestone / due date</label><input id="tDue" type="datetime-local"></div><div><label>Priority</label><select id="tPriority"><option>Normal</option><option>High</option><option>Urgent</option></select></div></div>
+<div class="inline"><div><label>Status</label><select id="tStatus"><option>Open</option><option>In progress</option><option>Awaiting another person</option><option>Blocked</option><option>Completed — evidence pending</option><option>Awaiting human approval</option><option>Verified complete</option><option>Reopened</option></select></div><div><label>Broker approval required?</label><select id="tBroker"><option>No</option><option>Yes</option></select></div></div>
+<label>Dependency</label><input id="tDependency" placeholder="What must happen before this can finish?">
+<label>Contingency / transaction reference</label><input id="tContingency" placeholder="Reference only; no legal interpretation">
+<label>Evidence / completion reference</label><input id="tEvidence" placeholder="Appointment confirmation, photo reference, vendor invoice, system record ID">
+<label>Barrier / support required</label><textarea id="tBarrier"></textarea>
+<div class="inline"><div><label>Reminder</label><input id="tReminder" type="datetime-local"></div><div><label>Escalation date</label><input id="tEscalation" type="datetime-local"></div></div>
+<button id="addTask">Add workflow</button><button class="danger" id="clearTasks">Clear local workflow tasks</button><div id="taskMsg" class="goodnotice">Ready.</div></div>
+<div class="panel"><h3>Active work</h3><div id="taskList">No workflow tasks.</div></div>
+</div>
+</section>
+
+<section id="transactions" class="module">
+<div class="kicker">Transaction accountability</div><h2>Milestone Control</h2>
+<p>Tracks dates, ownership, dependencies, evidence, approval, reminders, escalation, reopen state, contingency references, and closing readiness. It does not interpret contracts.</p>
+<div class="grid">
+<div class="panel"><h3>Add transaction</h3>
+<div class="inline"><div><label>Transaction reference</label><input id="xRef" placeholder="Privacy-safe deal reference"></div><div><label>Responsible coordinator/agent</label><input id="xOwner" value="Transaction Coordinator"></div></div>
+<div class="inline"><div><label>Stage</label><select id="xStage"><option>Accepted offer</option><option>Inspection</option><option>Appraisal</option><option>Financing</option><option>Contingencies</option><option>Closing preparation</option><option>Closed</option></select></div><div><label>Next milestone date</label><input id="xDate" type="date"></div></div>
+<label>Dependency / awaiting whom</label><input id="xDependency" placeholder="Lender update, inspector report, client signature, title/escrow item">
+<label>Contingency tracking reference</label><input id="xContingency" placeholder="Reference only">
+<div class="inline"><div><label>Evidence state</label><select id="xEvidence"><option>Not required yet</option><option>Requested</option><option>Received</option><option>Verification pending</option><option>Verified</option></select></div><div><label>Broker approval</label><select id="xBroker"><option>Not required</option><option>Required</option><option>Pending</option><option>Approved</option></select></div></div>
+<label>Closing readiness</label><select id="xReady"><option>Not assessed</option><option>Not ready</option><option>At risk — human review</option><option>Ready per checklist — human verified</option></select>
+<button id="addTxn">Add transaction</button><div id="txnMsg" class="goodnotice">Ready.</div></div>
+<div class="panel"><h3>Transaction board</h3><div id="txnList">No transactions.</div></div>
+</div>
+</section>
+
+<section id="maintenance" class="module">
+<div class="kicker">Property management</div><h2>Maintenance Proof Loop</h2>
+<p>Request → priority → vendor → owner approval if required → work → evidence → verification → communication → closure → recurring history.</p>
+<div class="grid">
+<div class="panel"><h3>Add maintenance item</h3>
+<div class="inline"><div><label>Property reference</label><input id="mProp"></div><div><label>Request reference</label><input id="mRef"></div></div>
+<div class="inline"><div><label>Operational priority</label><select id="mPriority"><option>Routine</option><option>High</option><option>Urgent — human triage</option></select></div><div><label>Vendor</label><input id="mVendor" placeholder="Approved vendor"></div></div>
+<div class="inline"><div><label>Owner approval</label><select id="mOwnerApproval"><option>Not required</option><option>Required</option><option>Pending</option><option>Approved</option></select></div><div><label>Status</label><select id="mStatus"><option>Logged</option><option>Vendor assigned</option><option>Work scheduled</option><option>Work reported complete</option><option>Evidence pending</option><option>Verification pending</option><option>Closed</option><option>Reopened</option></select></div></div>
+<label>Evidence reference</label><input id="mEvidence" placeholder="Invoice/photo/work order reference">
+<label>Communication status</label><select id="mComm"><option>Not sent</option><option>Tenant update drafted</option><option>Owner update drafted</option><option>Human-approved update sent</option></select>
+<label>Recurring issue / history note</label><input id="mRecurring" placeholder="Non-sensitive operational note">
+<button id="addMaint">Add maintenance item</button><div id="maintMsg" class="goodnotice">Ready.</div></div>
+<div class="panel"><h3>Maintenance queue</h3><div id="maintList">No maintenance items.</div></div>
+</div>
+</section>
+
+<section id="oversight" class="module">
+<div class="kicker">Broker / team leader</div><h2>Oversight Without Automatic Discipline</h2>
+<div class="metric">
+<div><b id="oOverdue">0</b><span>overdue work</span></div>
+<div><b id="oLeadLate">0</b><span>lead response failures</span></div>
+<div><b id="oUnverified">0</b><span>unverified work</span></div>
+<div><b id="oTxnRisk">0</b><span>transactions at risk</span></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="panel"><h3>Approval / blocker queue</h3><div id="approvalQueue">No approvals or blockers.</div></div>
+<div class="panel"><h3>Workload by owner</h3><div id="workload">No assigned work.</div></div>
+</div>
+<div class="notice"><strong>Pattern rule:</strong> repeated overdue/reopened items may be surfaced for human review, but PropertyBrief does not label an agent incompetent, negligent, or subject to discipline.</div>
+</section>
+
+<section id="coverage" class="module">
+<div class="kicker">CoverageRelay 2.0</div><h2>Absence + Ownership Acceptance</h2>
+<div class="grid">
+<div class="panel">
+<div class="inline"><div><label>Absence type</label><select id="cType"><option>Vacation</option><option>Illness</option><option>Disability/leave</option><option>Termination</option><option>New-hire transition</option><option>Agent reassignment</option><option>Emergency absence</option></select></div><div><label>Duration preset</label><select id="cDuration"><option>1 day</option><option>1 week</option><option>2 weeks</option><option>30 days</option><option>Custom</option></select></div></div>
+<div class="inline"><div><label>Outgoing agent / role</label><input id="cOut"></div><div><label>Incoming coverage owner</label><input id="cIn"></div></div>
+<div class="inline"><div><label>Start</label><input id="cStart" type="date"></div><div><label>End</label><input id="cEnd" type="date"></div></div>
+<label><input id="cLeads" type="checkbox" style="width:auto" checked=""> Leads + follow-ups</label>
+<label><input id="cAppts" type="checkbox" style="width:auto" checked=""> Appointments/showings</label>
+<label><input id="cListings" type="checkbox" style="width:auto" checked=""> Listings + launch deadlines</label>
+<label><input id="cTransactions" type="checkbox" style="width:auto" checked=""> Transactions + milestones</label>
+<label><input id="cVendors" type="checkbox" style="width:auto"> Vendors/property management</label>
+<label><input id="cClient" type="checkbox" style="width:auto" checked=""> Client communications requiring follow-up</label>
+<label><input id="cAccepted" type="checkbox" style="width:auto"> Incoming owner explicitly accepts coverage responsibilities</label>
+<button id="makeCoverage">Generate handoff</button>
+</div><div class="panel"><h3>Coverage handoff</h3><textarea id="coverageText" class="report" readonly=""></textarea></div>
+</div>
+</section>
+
+<section id="brief" class="module">
+<div class="kicker">AI-assisted, human-approved</div><h2>Daily PropertyBrief</h2>
+<div class="panel">
+<button id="generateBrief">Generate internal brief</button>
+<button class="secondary" id="copyBrief">Copy approved</button>
+<button class="secondary" id="saveBrief">Save approved .txt</button>
+<label>Editable brief</label><textarea id="briefText" class="report"></textarea>
+<label><input id="briefReview" type="checkbox" style="width:auto"> I reviewed accuracy, privacy, fair-housing risk, brokerage requirements, and any client-facing facts.</label>
+<button id="approveBrief">Approve current brief</button>
+<div id="briefMsg" class="goodnotice">Ready.</div>
+</div>
+</section>
+
+<section id="pilot" class="module">
+<div class="kicker">60% efficiency test</div><h2>Prove It Before Selling It</h2>
+<div class="grid"><div class="panel">
+<div class="inline"><div><label>Manual preparation time (minutes)</label><input id="pBase" type="number" min="0.1" step="0.1" value="25"></div><div><label>PropertyBrief time</label><input id="pNew" type="number" min="0" step="0.1" value="10"></div></div>
+<div class="inline"><div><label>Missed tasks before</label><input id="pMiss0" type="number" min="0" value="3"></div><div><label>Missed tasks with tool</label><input id="pMiss1" type="number" min="0" value="1"></div></div>
+<div class="inline"><div><label>Errors before</label><input id="pErr0" type="number" min="0" value="1"></div><div><label>Errors with tool</label><input id="pErr1" type="number" min="0" value="0"></div></div>
+<div class="inline"><div><label>User usefulness 1–5</label><input id="pRating" type="number" min="1" max="5" value="4"></div><div><label>Would continue using?</label><select id="pAgain"><option value="yes">Yes</option><option value="no">No</option></select></div></div>
+<button id="evalPilot">Evaluate</button></div><div class="panel"><div id="pilotScore" class="score">—</div><div id="pilotGates"></div><div id="pilotVerdict" class="notice">Enter a pilot run.</div></div></div>
+</section>
+</main>
+
+<footer>PropertyBrief AI Elite v0.3 • Standalone prototype only • local browser storage • not affiliated with NAR, an MLS, brokerage, lender, appraiser, or regulator • no autonomous legal, fair-housing, pricing, appraisal, lending, disclosure, negotiation, or licensing decisions.<p>External sites · <a style="color:#71b7ff" href="https://www.propertybrief.co/login">PropertyBrief.co sign-in</a> (sign-in issue reported) · <a style="color:#71b7ff" href="https://propertynotes.io">PropertyNotes</a> (early access)</p></footer>
+
+
+<script src="app.js"></script>
+<script src="ops.js"></script>
+</body>
+</html>
