@@ -43,6 +43,7 @@
   $$("[data-plan]").forEach(function (a) {
     a.addEventListener("click", function () { if (planSel) planSel.value = a.dataset.plan; });
   });
+  try { var qp = new URLSearchParams(location.search).get("plan"); if (qp && planSel) planSel.value = qp; } catch (e) { /* ignore */ }
   var pb = $("#playbook-btn");
   if (pb) pb.addEventListener("click", function () {
     if (planSel) planSel.value = "Free Trust Playbook";
